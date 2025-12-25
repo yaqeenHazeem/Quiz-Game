@@ -1,0 +1,126 @@
+/* ====== عام ====== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+/* ====== الحاويات ====== */
+.quiz-container, .setup-container {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  margin: 20px auto;
+}
+
+/* ====== العناوين ====== */
+h1 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: #1a1a1a;
+}
+
+/* ====== Progress Bar ====== */
+.progress-bar {
+  background: #ddd;
+  border-radius: 8px;
+  height: 10px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.progress {
+  background: #4caf50;
+  height: 100%;
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+/* ====== أزرار الخيارات وNext/Back ====== */
+.option-btn, #next-btn, #back-btn {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #673ab7;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.option-btn:hover, #next-btn:hover, #back-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+#back-btn { background: #f44336; }
+
+/* ====== Feedback ====== */
+.feedback {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 12px;
+  min-height: 24px;
+}
+
+/* ====== Footer ====== */
+.quiz-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.quiz-footer span {
+  font-size: 16px;
+  margin-top: 5px;
+}
+
+/* ====== صفحة Setup ====== */
+.setup-container label,
+.setup-container select,
+.setup-container input,
+.setup-container button {
+  display: block;
+  width: 100%;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.setup-container select,
+.setup-container input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* Hover effect للزر Start */
+.setup-container button {
+  background: #673ab7;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.setup-container button:hover { transform: scale(1.03); }
+
+/* ====== Responsive ====== */
+@media (max-width: 480px) {
+  h1 { font-size: 20px; }
+  .option-btn, #next-btn, #back-btn { font-size: 14px; padding: 10px; }
+  .quiz-footer { flex-direction: column; align-items: center; }
+  .quiz-footer span { margin: 5px 0; }
+}

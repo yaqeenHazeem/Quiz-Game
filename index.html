@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Game Setup</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="setup-container">
+  <h1>Choose Your Quiz</h1>
+
+  <label for="quizType">Select Type:</label>
+  <select id="quizType">
+    <option value="" disabled selected>-- Choose a type --</option>
+    <option value="general">General</option>
+    <option value="math">Math</option>
+    <option value="science">Science</option>
+  </select>
+
+  <label for="quizNum">Number of Questions:</label>
+  <input type="number" id="quizNum" min="1" max="10" value="5">
+
+  <button id="startBtn">Start Quiz</button>
+</div>
+
+<script>
+const startBtn = document.getElementById("startBtn");
+startBtn.addEventListener("click", ()=>{
+  const typeSelect = document.getElementById("quizType");
+  const type = typeSelect.value;
+  const num = document.getElementById("quizNum").value;
+
+  // التحقق من اختيار النوع
+  if(!type){
+    alert("Please choose a quiz type!");
+    return; // يمنع الانتقال حتى يختار المستخدم النوع
+  }
+
+  localStorage.setItem("quizType", type);
+  localStorage.setItem("quizNum", num);
+
+  window.location.href = "quiz.html";
+});
+</script>
+</body>
+</html>
